@@ -8,5 +8,17 @@ desktop.ini
 .vscode/
 .idea/
 
-# Local test/backup dumps
+# Python & PyInstaller build artifacts
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+SiliconTrack.exe
+
+# App runtime browser profile cache (keep data/progress.json tracked by Git!)
+data/.app-profile/
+data/*.tmp
+
+# Manual backup downloads
 silicontrack-backup-*.json

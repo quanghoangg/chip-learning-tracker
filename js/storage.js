@@ -12,6 +12,10 @@
   const VALID_STATUSES = new Set(["todo", "in_progress", "done"]);
   const VALID_LEVELS = new Set(["foundation", "core", "advanced"]);
 
+  let desktopMode = false;
+  let desktopStoragePath = "";
+  let saveQueue = Promise.resolve(true);
+
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -191,9 +195,91 @@
   function saveState(state) {
     try {
       global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      return true;
     } catch (err) {
-      console.error("[SiliconTrack] Failed to save state:", err);
+      console.error("[SiliconTrack] Failed to save to localStorage:", err);
+    }
+
+    if (desktopMode) {
+      const snapshot = JSON.stringify(state);
+      saveQueue = saveQueue
+        .then(() =>
+          fetch("/api/state", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: snapshot
+          })
+        )
+        .then((res) => res.ok)
+        .catch((err) => {
+          console.error("[SiliconTrack] Failed to save to disk:", err);
+          return false;
+        });
+    }
+    return true;
+  }
+
+  /**
+   * Async bootstrap: detects local Python desktop backend (`app.py` / `SiliconTrack.exe`).
+   * If present, loads from `data/progress.json` (and creates it on first run).
+   * Falls back cleanly to `localStorage` when opened statically or on GitHub Pages.
+   */
+  async function loadStateAsync() {
+    const canProbeApi =
+      global.location &&
+      (global.location.protocol === "http:" || global.location.protocol === "https:");
+
+    if (canProbeApi) {
+      try {
+        const healthRes = await fetch("/api/health", { cache: "no-store" });
+        if (healthRes.ok) {
+          const health = await healthRes.json();
+          if (health && health.ok && health.mode === "desktop") {
+            desktopMode = true;
+            desktopStoragePath = health.storagePath || "data/progress.json";
+
+            const stateRes = await fetch("/api/state", { cache: "no-store" });
+            if (stateRes.ok) {
+              const body = await stateRes.json();
+              if (body && body.exists && body.state) {
+                const normalized = normalizeState(body.state);
+                try {
+                  global.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+                } catch (_) {
+                  /* ignore localStorage mirror errors */
+                }
+                return normalized;
+              }
+            }
+
+            // First run in Desktop mode: seed from existing localStorage or defaults and save to disk
+            const seeded = loadState();
+            saveState(seeded);
+            return seeded;
+          }
+        }
+      } catch (_) {
+        // Not running under desktop backend -> fallback silently to localStorage
+      }
+    }
+
+    desktopMode = false;
+    return loadState();
+  }
+
+  function isDesktopMode() {
+    return desktopMode;
+  }
+
+  function getDesktopStoragePath() {
+    return desktopStoragePath;
+  }
+
+  async function openDataFolder() {
+    if (!desktopMode) return false;
+    try {
+      const res = await fetch("/api/open-data-folder", { method: "POST" });
+      return res.ok;
+    } catch (_) {
       return false;
     }
   }
@@ -265,7 +351,11 @@
     sanitizeUrl,
     createDefaultState,
     loadState,
+    loadStateAsync,
     saveState,
+    isDesktopMode,
+    getDesktopStoragePath,
+    openDataFolder,
     logActivity,
     buildExportPayload,
     parseImportPayload,

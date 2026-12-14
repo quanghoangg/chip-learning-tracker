@@ -1030,6 +1030,17 @@
     // Add Domain button, color picker & form submit
     $("btnAddDomain").addEventListener("click", openDomainModal);
 
+    // Open local data folder button (Desktop mode)
+    const storagePill = $("btnStorageStatus");
+    if (storagePill) {
+      storagePill.addEventListener("click", async () => {
+        const ok = await ST.Storage.openDataFolder();
+        if (ok) {
+          showToast("Đã mở thư mục dữ liệu trong Explorer!");
+        }
+      });
+    }
+
     $("domainColorPicker").addEventListener("click", (e) => {
       const swatch = e.target.closest(".swatch");
       if (!swatch) return;
@@ -1161,9 +1172,21 @@
   // =========================================================================
   // BOOTSTRAP
   // =========================================================================
-  function init() {
-    state = ST.Storage.loadState();
+  async function init() {
+    state = await ST.Storage.loadStateAsync();
     applyTheme(state.settings.theme);
+
+    const storagePill = $("btnStorageStatus");
+    const storageText = $("storageStatusText");
+    if (storagePill && ST.Storage.isDesktopMode()) {
+      storagePill.classList.remove("hidden");
+      const fullPath = ST.Storage.getDesktopStoragePath();
+      storagePill.title = `Đang lưu tự động tại: ${fullPath} (Bấm để mở thư mục)`;
+      if (storageText) {
+        storageText.textContent = "Local: data/progress.json";
+      }
+    }
+
     bindEvents();
     renderAll();
   }
