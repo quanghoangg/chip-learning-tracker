@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiliconTrack — Lộ trình Kỹ sư Chip Camera AI</title>
+  <meta name="description" content="Ứng dụng theo dõi tiến độ học tập cho kỹ sư lập trình nhúng & thiết kế chip Camera AI: Vi xử lý, RTL/FPGA/ASIC/PCB, SoC, ISP/MIPI CSI, Video Codec, Edge AI/NPU, Buildroot/Yocto và Network." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='none' stroke='%2322d3ee' stroke-width='2.2'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%2310b981'/%3E%3Cpath d='M12 5v4M20 5v4M12 23v4M20 23v4M5 12h4M5 20h4M23 12h4M23 20h4' stroke='%2322d3ee' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- =======================================================================
+       TOP NAVIGATION HEADER
+       ======================================================================= -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btnMobileSidebar" class="icon-btn mobile-only" aria-label="Mở danh sách lĩnh vực" title="Lĩnh vực">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <a href="#top" class="brand" id="brandResetFilter" title="Về tổng quan tất cả lĩnh vực">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="7" y="7" width="14" height="14" rx="3" stroke="currentColor" stroke-width="2" />
+            <rect x="11" y="11" width="6" height="6" rx="1.2" fill="var(--accent-emerald)" />
+            <path d="M10.5 3.5V7M17.5 3.5V7M10.5 21V24.5M17.5 21V24.5M3.5 10.5H7M3.5 17.5H7M21 10.5H24.5M21 17.5H24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SiliconTrack</span>
+          <span class="brand-sub">AI Camera SoC Roadmap</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Tìm môn học, từ khóa (ISP, MIPI, AXI, YOLO, Yocto)..."
+          autocomplete="off"
+          aria-label="Tìm kiếm môn học"
+        />
+        <button id="btnClearSearch" class="search-clear hidden" aria-label="Xóa tìm kiếm" title="Xóa tìm kiếm">&times;</button>
+        <kbd class="search-kbd">Ctrl K</kbd>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btnCheckIn" class="btn btn-checkin" title="Ghi nhận buổi học hôm nay lên Heatmap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2c.5 4-3 6-3 10a5 5 0 0 0 10 0c0-3-2-5-3-7-.5 2-2 3-2 3s1-3-2-6z" />
+        </svg>
+        <span>Check-in</span>
+      </button>
+
+      <button id="btnAddTopic" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        <span>Thêm môn</span>
+      </button>
+
+      <div class="topbar-divider"></div>
+
+      <button id="btnExport" class="icon-btn" title="Sao lưu dữ liệu (Export JSON)" aria-label="Export JSON">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+      </button>
+
+      <button id="btnImport" class="icon-btn" title="Khôi phục dữ liệu (Import JSON)" aria-label="Import JSON">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+      </button>
+      <input type="file" id="importFileInput" accept="application/json,.json" class="sr-only" />
+
+      <button id="btnReset" class="icon-btn icon-btn-danger" title="Khôi phục dữ liệu mặc định" aria-label="Reset dữ liệu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10" />
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+        </svg>
+      </button>
+
+      <button id="btnThemeToggle" class="icon-btn" title="Chuyển giao diện Dark / Light Mode" aria-label="Đổi giao diện Sáng / Tối">
+        <svg id="iconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN APP SHELL (SIDEBAR + WORKSPACE)
+       ======================================================================= -->
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="backdrop hidden"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="sidebar" aria-label="Danh sách lĩnh vực">
+      <div class="sidebar-header">
+        <span class="sidebar-title">LĨNH VỰC HỌC TẬP</span>
+        <span id="sidebarDomainCount" class="mono-badge">9</span>
+      </div>
+
+      <nav id="domainNav" class="domain-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btnAddDomain" class="btn btn-ghost btn-full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>Thêm lĩnh vực mới</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="top">
+      <!-- DASHBOARD OVERVIEW STRIP -->
+      <section class="dashboard-strip" aria-label="Tổng quan tiến độ">
+        <!-- Overall Progress Card -->
+        <div class="card progress-card">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 110 110">
+              <circle class="progress-ring-bg" cx="55" cy="55" r="46" />
+              <circle id="overallRingBar" class="progress-ring-bar" cx="55" cy="55" r="46" />
+            </svg>
+            <div class="progress-ring-center">
+              <span id="overallPercent" class="mono-big">0%</span>
+              <span class="ring-sub">HOÀN THÀNH</span>
+            </div>
+          </div>
+
+          <div class="progress-stats">
+            <div class="progress-stats-head">
+              <h2>Tiến độ Lộ trình</h2>
+              <span id="overallFraction" class="mono-muted">0 / 50 môn</span>
+            </div>
+            <div class="stat-pills">
+              <div class="stat-pill stat-done">
+                <span class="stat-dot"></span>
+                <span class="stat-label">Đã xong</span>
+                <strong id="statDone" class="mono-val">0</strong>
+              </div>
+              <div class="stat-pill stat-progress">
+                <span class="stat-dot"></span>
+                <span class="stat-label">Đang học</span>
+                <strong id="statInProgress" class="mono-val">0</strong>
+              </div>
+              <div class="stat-pill stat-todo">
+                <span class="stat-dot"></span>
+                <span class="stat-label">Chưa học</span>
+                <strong id="statTodo" class="mono-val">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Heatmap Card -->
+        <div class="card heatmap-card">
+          <div class="heatmap-header">
+            <div class="heatmap-title-group">
+              <h2>Nhật ký học tập</h2>
+              <span class="heatmap-sub">26 tuần gần nhất</span>
+            </div>
+            <div class="streak-chips">
+              <span class="streak-chip streak-hot" title="Số ngày học liên tiếp hiện tại">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                  <path d="M12.5 2c.6 4.2-3.2 6.4-3.2 10.2a5.2 5.2 0 0 0 10.4 0c0-3.1-2-5.3-3.1-7.2-.6 2-2.1 3-2.1 3s1.2-3.2-2-6z" />
+                </svg>
+                <strong id="statCurrentStreak" class="mono-val">0</strong> ngày
+              </span>
+              <span class="streak-chip" title="Chuỗi dài nhất">
+                Kỷ lục: <strong id="statLongestStreak" class="mono-val">0</strong>
+              </span>
+              <span class="streak-chip" title="Tổng số ngày đã có hoạt động">
+                Tổng: <strong id="statActiveDays" class="mono-val">0</strong> ngày
+              </span>
+            </div>
+          </div>
+
+          <div id="heatmapContainer" class="heatmap-scroll"></div>
+
+          <div class="heatmap-footer">
+            <span class="heatmap-hint">Tự động ghi nhận khi bạn tick môn, đổi trạng thái, lưu ghi chú hoặc bấm Check-in.</span>
+            <div class="heatmap-legend" aria-hidden="true">
+              <span>Ít</span>
+              <span class="hm-cell hm-l0"></span>
+              <span class="hm-cell hm-l1"></span>
+              <span class="hm-cell hm-l2"></span>
+              <span class="hm-cell hm-l3"></span>
+              <span class="hm-cell hm-l4"></span>
+              <span>Nhiều</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVE DOMAIN BANNER (visible when filtering by a specific domain) -->
+      <section id="domainBanner" class="card domain-banner hidden">
+        <div class="domain-banner-top">
+          <div class="domain-banner-info">
+            <span id="bannerDot" class="domain-dot-lg"></span>
+            <div>
+              <h1 id="bannerTitle">Tên lĩnh vực</h1>
+              <p id="bannerDesc">Mô tả lĩnh vực</p>
+            </div>
+          </div>
+          <div class="domain-banner-actions">
+            <span id="bannerRatio" class="mono-pill">0 / 0</span>
+            <button id="btnDeleteDomain" class="btn btn-danger-ghost btn-sm hidden" title="Xóa lĩnh vực này">Xóa lĩnh vực</button>
+          </div>
+        </div>
+        <div class="progress-bar-track">
+          <div id="bannerBar" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- FILTER & CONTROL BAR -->
+      <section class="filter-bar" aria-label="Bộ lọc môn học">
+        <div class="status-tabs" role="tablist" aria-label="Lọc theo trạng thái">
+          <button class="filter-tab active" data-status="all" role="tab" aria-selected="true">Tất cả</button>
+          <button class="filter-tab" data-status="todo" role="tab" aria-selected="false">Chưa học</button>
+          <button class="filter-tab" data-status="in_progress" role="tab" aria-selected="false">Đang học</button>
+          <button class="filter-tab" data-status="done" role="tab" aria-selected="false">Đã xong</button>
+        </div>
+
+        <div class="filter-controls-right">
+          <label class="select-wrap">
+            <span class="sr-only">Lọc theo cấp độ</span>
+            <select id="levelFilter" aria-label="Lọc theo cấp độ">
+              <option value="all">Mọi cấp độ</option>
+              <option value="foundation">Cơ bản</option>
+              <option value="core">Trung cấp</option>
+              <option value="advanced">Chuyên sâu</option>
+            </select>
+          </label>
+
+          <button id="btnToggleCollapseAll" class="btn btn-ghost btn-sm" title="Thu gọn hoặc mở rộng tất cả nhóm lĩnh vực">
+            Thu gọn tất cả
+          </button>
+
+          <span id="resultCount" class="mono-muted">50 môn</span>
+        </div>
+      </section>
+
+      <!-- TOPICS LIST CONTAINER -->
+      <section id="topicsContainer" class="topics-container" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       RIGHT SLIDE-OVER DETAIL DRAWER
+       ======================================================================= -->
+  <div id="drawerBackdrop" class="backdrop hidden"></div>
+  <aside id="detailDrawer" class="drawer" aria-hidden="true" aria-label="Chi tiết môn học">
+    <div class="drawer-header">
+      <span id="drawerDomainPill" class="domain-pill">Lĩnh vực</span>
+      <div class="drawer-header-actions">
+        <button id="btnDrawerEdit" class="icon-btn" title="Chỉnh sửa thông tin môn học" aria-label="Sửa môn học">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+        </button>
+        <button id="btnDrawerDelete" class="icon-btn icon-btn-danger" title="Xóa môn học này" aria-label="Xóa môn học">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6M14 11v6" />
+          </svg>
+        </button>
+        <button id="btnDrawerClose" class="icon-btn" title="Đóng (Esc)" aria-label="Đóng ngăn chi tiết">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-title-block">
+        <div class="drawer-meta-row">
+          <span id="drawerLevelBadge" class="level-badge">Trung cấp</span>
+          <span id="drawerTimestamp" class="mono-xs"></span>
+        </div>
+        <h2 id="drawerTitle">Tiêu đề môn học</h2>
+        <p id="drawerSummary" class="drawer-summary"></p>
+      </div>
+
+      <!-- 3-State Segmented Control -->
+      <div class="drawer-section">
+        <label class="section-label">Trạng thái học tập</label>
+        <div id="drawerStatusGroup" class="segmented-control">
+          <button type="button" class="seg-btn" data-status="todo">Chưa học</button>
+          <button type="button" class="seg-btn" data-status="in_progress">Đang học</button>
+          <button type="button" class="seg-btn" data-status="done">Đã xong</button>
+        </div>
+      </div>
+
+      <!-- Curated Keywords -->
+      <div id="drawerKeywordsSection" class="drawer-section">
+        <label class="section-label">Từ khóa & chủ đề cốt lõi cần tìm hiểu</label>
+        <div id="drawerKeywords" class="keyword-list"></div>
+      </div>
+
+      <!-- Curated Video & Course Recommendations -->
+      <div id="drawerVideosSection" class="drawer-section">
+        <label class="section-label">Video & Khóa học đề xuất</label>
+        <div id="drawerVideosList" class="video-rec-list"></div>
+      </div>
+
+      <!-- Personal Notes -->
+      <div class="drawer-section">
+        <div class="section-label-row">
+          <label class="section-label" for="drawerNotes">Ghi chú cá nhân</label>
+          <span id="notesSaveIndicator" class="save-indicator">Tự động lưu</span>
+        </div>
+        <textarea
+          id="drawerNotes"
+          class="notes-textarea"
+          rows="7"
+          placeholder="Ghi lại kiến thức trọng tâm, câu hỏi thắc mắc, bài lab đã làm, tên sách hoặc tiến độ đọc tài liệu..."
+        ></textarea>
+      </div>
+
+      <!-- Resource Links -->
+      <div class="drawer-section">
+        <label class="section-label">Tài liệu & Link tham khảo</label>
+        <ul id="drawerLinksList" class="links-list"></ul>
+        <form id="addLinkForm" class="add-link-form">
+          <input type="text" id="linkTitleInput" placeholder="Tên tài liệu (VD: ARM AMBA AXI Spec)" />
+          <div class="add-link-row">
+            <input type="text" id="linkUrlInput" placeholder="https://..." required />
+            <button type="submit" class="btn btn-secondary btn-sm">Thêm link</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       MODAL: ADD / EDIT TOPIC
+       ======================================================================= -->
+  <div id="topicModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="topicModalTitle">Thêm môn học mới</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="topicModalBackdrop" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="topicForm" class="modal-body">
+        <input type="hidden" id="topicFormId" />
+        <div class="form-group">
+          <label for="topicTitleInput">Tên môn học <span class="req">*</span></label>
+          <input type="text" id="topicTitleInput" required placeholder="VD: Thiết kế khối ISP Demosaic trên FPGA" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="topicDomainInput">Lĩnh vực <span class="req">*</span></label>
+            <select id="topicDomainInput" required></select>
+          </div>
+          <div class="form-group">
+            <label for="topicLevelInput">Cấp độ</label>
+            <select id="topicLevelInput">
+              <option value="foundation">Cơ bản</option>
+              <option value="core" selected>Trung cấp</option>
+              <option value="advanced">Chuyên sâu</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="topicSummaryInput">Mô tả ngắn</label>
+          <textarea id="topicSummaryInput" rows="2" placeholder="Mục tiêu cần đạt được khi học xong môn này..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="topicKeywordsInput">Từ khóa gợi ý (phân tách bằng dấu phẩy)</label>
+          <input type="text" id="topicKeywordsInput" placeholder="VD: Bayer, Line Buffer, AXI-Stream, Vivado" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="topicModalBackdrop">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="topicSubmitBtn">Lưu môn học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: ADD DOMAIN
+       ======================================================================= -->
+  <div id="domainModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="domainModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="domainModalTitle">Thêm lĩnh vực mới</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="domainModalBackdrop" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="domainForm" class="modal-body">
+        <div class="form-group">
+          <label for="domainNameInput">Tên lĩnh vực đầy đủ <span class="req">*</span></label>
+          <input type="text" id="domainNameInput" required placeholder="VD: Bảo mật Phần cứng & An toàn Firmware" />
+        </div>
+        <div class="form-group">
+          <label for="domainShortInput">Tên hiển thị ngắn (Sidebar)</label>
+          <input type="text" id="domainShortInput" placeholder="VD: Security & TEE" />
+        </div>
+        <div class="form-group">
+          <label for="domainDescInput">Mô tả</label>
+          <textarea id="domainDescInput" rows="2" placeholder="Mô tả phạm vi kiến thức của lĩnh vực này..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Màu điểm nhấn</label>
+          <div id="domainColorPicker" class="color-swatches">
+            <button type="button" class="swatch selected" data-color="#22d3ee" style="--swatch:#22d3ee" aria-label="Cyan"></button>
+            <button type="button" class="swatch" data-color="#10b981" style="--swatch:#10b981" aria-label="Emerald"></button>
+            <button type="button" class="swatch" data-color="#f59e0b" style="--swatch:#f59e0b" aria-label="Amber"></button>
+            <button type="button" class="swatch" data-color="#818cf8" style="--swatch:#818cf8" aria-label="Indigo"></button>
+            <button type="button" class="swatch" data-color="#fb7185" style="--swatch:#fb7185" aria-label="Rose"></button>
+            <button type="button" class="swatch" data-color="#a78bfa" style="--swatch:#a78bfa" aria-label="Violet"></button>
+            <button type="button" class="swatch" data-color="#38bdf8" style="--swatch:#38bdf8" aria-label="Sky"></button>
+            <button type="button" class="swatch" data-color="#f97316" style="--swatch:#f97316" aria-label="Orange"></button>
+          </div>
+          <input type="hidden" id="domainColorInput" value="#22d3ee" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="domainModalBackdrop">Hủy</button>
+          <button type="submit" class="btn btn-primary">Tạo lĩnh vực</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL: CONFIRMATION DIALOG
+       ======================================================================= -->
+  <div id="confirmModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Xác nhận</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="confirmModalBackdrop" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-text"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="confirmModalBackdrop">Hủy</button>
+          <button type="button" class="btn btn-danger" id="confirmOkBtn">Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING TOOLTIP & TOAST CONTAINER -->
+  <div id="hmTooltip" class="hm-tooltip hidden" role="tooltip"></div>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- SCRIPTS (Standard defer scripts: works seamlessly on file:// AND GitHub Pages) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/heatmap.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
