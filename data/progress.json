@@ -1837,6 +1837,7 @@
     "2026-12-14": 8
   },
   "settings": {
-    "theme": "dark"
+    "theme": "dark",
+    "autoGitSync": true
   }
 }
