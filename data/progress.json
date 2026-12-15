@@ -115,7 +115,7 @@
       "domainId": "cpu-arch",
       "title": "Vi điều khiển & Kiến trúc ARM Cortex-M / Cortex-A",
       "level": "core",
-      "status": "todo",
+      "status": "in_progress",
       "summary": "Hiểu kiến trúc lõi ARM phổ biến trong các SoC Camera AI: Cortex-A cho ứng dụng/Linux và Cortex-M cho điều khiển thời gian thực/low-power.",
       "keywords": [
         "ARMv7/ARMv8-A",
@@ -142,7 +142,7 @@
       ],
       "notes": "",
       "links": [],
-      "updatedAt": null,
+      "updatedAt": "2026-12-15",
       "completedAt": null
     },
     {
@@ -1835,7 +1835,7 @@
   ],
   "activityLog": {
     "2026-12-14": 8,
-    "2026-12-15": 3
+    "2026-12-15": 4
   },
   "settings": {
     "theme": "dark",
