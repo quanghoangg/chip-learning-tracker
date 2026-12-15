@@ -80,7 +80,7 @@
       "domainId": "cpu-arch",
       "title": "Kiến trúc máy tính (CPU, Pipeline, ALU, ISA)",
       "level": "foundation",
-      "status": "todo",
+      "status": "in_progress",
       "summary": "Nắm cách bộ xử lý thực thi lệnh, cơ chế pipeline, hazard, dự đoán rẽ nhánh và nguyên lý thiết kế tập lệnh (RISC vs CISC).",
       "keywords": [
         "Fetch-Decode-Execute",
@@ -107,7 +107,7 @@
       ],
       "notes": "",
       "links": [],
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
       "completedAt": null
     },
     {
@@ -1834,7 +1834,8 @@
     }
   ],
   "activityLog": {
-    "2026-12-14": 8
+    "2026-12-14": 8,
+    "2026-12-15": 1
   },
   "settings": {
     "theme": "dark",
