@@ -19,7 +19,9 @@
     collapsedDomains: new Set(),
     confirmCallback: null,
     notesTimer: null,
-    noteActivityLoggedForTopic: null
+    noteActivityLoggedForTopic: null,
+    syncPollTimer: null,
+    lastHandledRemoteSync: null
   };
 
   let state = null;
@@ -1041,6 +1043,32 @@
       });
     }
 
+    // Git Auto-Sync toggle & manual Sync Now button (Desktop mode)
+    const autoSyncToggle = $("toggleAutoGitSync");
+    if (autoSyncToggle) {
+      autoSyncToggle.addEventListener("change", () => {
+        state.settings.autoGitSync = autoSyncToggle.checked;
+        ST.Storage.saveState(state);
+        showToast(
+          autoSyncToggle.checked
+            ? "Đã bật Auto Git Sync (tự động pull/push GitHub)."
+            : "Đã tắt Auto Git Sync (chỉ lưu cục bộ).",
+          autoSyncToggle.checked ? "success" : ""
+        );
+      });
+    }
+
+    const syncNowBtn = $("btnSyncNow");
+    if (syncNowBtn) {
+      syncNowBtn.addEventListener("click", async () => {
+        const res = await ST.Storage.triggerSyncNow();
+        if (res) {
+          updateGitSyncUI(res);
+          ensureSyncPolling(res);
+        }
+      });
+    }
+
     $("domainColorPicker").addEventListener("click", (e) => {
       const swatch = e.target.closest(".swatch");
       if (!swatch) return;
@@ -1170,6 +1198,91 @@
   }
 
   // =========================================================================
+  // GIT AUTO-SYNC UI & SMART POLLING (DESKTOP MODE)
+  // =========================================================================
+  function isBusySyncState(s) {
+    return s === "pulling" || s === "pushing" || s === "pending";
+  }
+
+  function updateGitSyncUI(syncStatus) {
+    const card = $("gitSyncCard");
+    if (!card || !syncStatus || !syncStatus.available) return;
+
+    card.classList.remove("hidden");
+    const dot = $("gitSyncDot");
+    const text = $("gitSyncText");
+    const wrap = $("gitSyncStatusWrap");
+    const syncBtn = $("btnSyncNow");
+    const toggle = $("toggleAutoGitSync");
+
+    const st = syncStatus.state || "idle";
+    if (dot) dot.className = `sync-dot sync-${st}`;
+    if (syncBtn) syncBtn.classList.toggle("spinning", st === "pulling" || st === "pushing");
+    if (toggle && typeof syncStatus.enabled === "boolean") {
+      toggle.checked = syncStatus.enabled;
+    }
+
+    let label = syncStatus.message || "Sẵn sàng đồng bộ";
+    if (st === "synced" && syncStatus.lastSyncAt) {
+      label = `Đã đồng bộ · ${syncStatus.lastSyncAt}`;
+    } else if (st === "pulling") {
+      label = "Đang git pull...";
+    } else if (st === "pushing") {
+      label = "Đang git push...";
+    } else if (st === "pending") {
+      label = "Chờ git push...";
+    } else if (st === "paused") {
+      label = "Auto Sync đang tắt";
+    } else if (st === "offline" || st === "error") {
+      label = "Chưa đồng bộ (Offline)";
+    }
+
+    if (text) text.textContent = label;
+    if (wrap) {
+      wrap.title = `${syncStatus.message || label} (nhánh: ${syncStatus.branch || "main"})`;
+    }
+  }
+
+  function stopSyncPolling() {
+    if (ui.syncPollTimer) {
+      clearInterval(ui.syncPollTimer);
+      ui.syncPollTimer = null;
+    }
+  }
+
+  function ensureSyncPolling(syncStatus) {
+    if (!ST.Storage.isDesktopMode() || !syncStatus || !syncStatus.available) return;
+    if (!isBusySyncState(syncStatus.state)) {
+      stopSyncPolling();
+      return;
+    }
+    if (ui.syncPollTimer) return;
+
+    ui.syncPollTimer = setInterval(async () => {
+      const latest = await ST.Storage.fetchSyncStatus();
+      if (!latest) return;
+      updateGitSyncUI(latest);
+
+      if (!isBusySyncState(latest.state)) {
+        stopSyncPolling();
+        if (latest.updatedFromRemote) {
+          const syncKey = `${latest.lastSyncAt}-${latest.message}`;
+          if (ui.lastHandledRemoteSync !== syncKey) {
+            ui.lastHandledRemoteSync = syncKey;
+            const fresh = await ST.Storage.reloadFromDisk();
+            if (fresh) {
+              state = fresh;
+              applyTheme(state.settings.theme);
+              renderAll();
+              showToast("Đã đồng bộ dữ liệu mới từ GitHub!", "success");
+            }
+          }
+        }
+      }
+    }, 1200);
+  }
+
+  // =========================================================================
   // BOOTSTRAP
   // =========================================================================
   async function init() {
@@ -1184,6 +1297,20 @@
       storagePill.title = `Đang lưu tự động tại: ${fullPath} (Bấm để mở thư mục)`;
       if (storageText) {
         storageText.textContent = "Local: data/progress.json";
+      }
+
+      ST.Storage.onSyncStatusChange((syncStatus) => {
+        updateGitSyncUI(syncStatus);
+        ensureSyncPolling(syncStatus);
+      });
+
+      const initialSync = ST.Storage.getLastSyncStatus();
+      if (initialSync) {
+        updateGitSyncUI(initialSync);
+        ensureSyncPolling(initialSync);
+        if (initialSync.updatedFromRemote) {
+          showToast("Đã kéo tiến độ mới nhất từ GitHub!", "success");
+        }
       }
     }
 

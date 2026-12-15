@@ -141,6 +141,29 @@
           </svg>
           <span>Thêm lĩnh vực mới</span>
         </button>
+        <div id="gitSyncCard" class="git-sync-card hidden">
+          <div class="git-sync-row">
+            <div class="git-sync-status" id="gitSyncStatusWrap" title="Trạng thái đồng bộ GitHub">
+              <span id="gitSyncDot" class="sync-dot sync-idle"></span>
+              <span id="gitSyncText" class="git-sync-text">Sẵn sàng đồng bộ</span>
+            </div>
+            <button id="btnSyncNow" class="sync-now-btn" type="button" title="Kéo (git pull) & Đẩy (git push) ngay bây giờ" aria-label="Đồng bộ GitHub ngay">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10" />
+                <polyline points="1 20 1 14 7 14" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+              </svg>
+            </button>
+          </div>
+          <label class="git-sync-toggle-row" for="toggleAutoGitSync">
+            <span>Auto Git Sync</span>
+            <span class="switch">
+              <input type="checkbox" id="toggleAutoGitSync" checked />
+              <span class="switch-slider"></span>
+            </span>
+          </label>
+        </div>
+
         <button id="btnStorageStatus" class="storage-status-pill hidden" type="button" title="Mở thư mục lưu dữ liệu trên máy tính">
           <span class="storage-dot"></span>
           <span id="storageStatusText">data/progress.json</span>

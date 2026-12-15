@@ -14,7 +14,21 @@
 
   let desktopMode = false;
   let desktopStoragePath = "";
+  let lastSyncStatus = null;
   let saveQueue = Promise.resolve(true);
+  const syncListeners = new Set();
+
+  function notifySyncStatus(statusObj) {
+    if (!statusObj || typeof statusObj !== "object") return;
+    lastSyncStatus = statusObj;
+    syncListeners.forEach((fn) => {
+      try {
+        fn(statusObj);
+      } catch (_) {
+        /* ignore listener errors */
+      }
+    });
+  }
 
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -59,7 +73,8 @@
       topics: deepClone(ST.DEFAULT_TOPICS || []),
       activityLog: {},
       settings: {
-        theme: theme === "light" ? "light" : "dark"
+        theme: theme === "light" ? "light" : "dark",
+        autoGitSync: true
       }
     };
   }
@@ -166,13 +181,17 @@
     }
 
     const theme = raw.settings && raw.settings.theme === "light" ? "light" : "dark";
+    const autoGitSync =
+      raw.settings && typeof raw.settings.autoGitSync === "boolean"
+        ? raw.settings.autoGitSync
+        : true;
 
     return {
       version: SCHEMA_VERSION,
       domains,
       topics,
       activityLog,
-      settings: { theme }
+      settings: { theme, autoGitSync }
     };
   }
 
@@ -209,7 +228,19 @@
             body: snapshot
           })
         )
-        .then((res) => res.ok)
+        .then(async (res) => {
+          if (res.ok) {
+            try {
+              const payload = await res.json();
+              if (payload && payload.syncStatus) {
+                notifySyncStatus(payload.syncStatus);
+              }
+            } catch (_) {
+              /* ignore */
+            }
+          }
+          return res.ok;
+        })
         .catch((err) => {
           console.error("[SiliconTrack] Failed to save to disk:", err);
           return false;
@@ -220,7 +251,7 @@
 
   /**
    * Async bootstrap: detects local Python desktop backend (`app.py` / `SiliconTrack.exe`).
-   * If present, loads from `data/progress.json` (and creates it on first run).
+   * Waits briefly for startup `git pull`, then loads `data/progress.json`.
    * Falls back cleanly to `localStorage` when opened statically or on GitHub Pages.
    */
   async function loadStateAsync() {
@@ -236,10 +267,12 @@
           if (health && health.ok && health.mode === "desktop") {
             desktopMode = true;
             desktopStoragePath = health.storagePath || "data/progress.json";
+            if (health.gitSync) notifySyncStatus(health.gitSync);
 
-            const stateRes = await fetch("/api/state", { cache: "no-store" });
+            const stateRes = await fetch("/api/state?wait_pull=1", { cache: "no-store" });
             if (stateRes.ok) {
               const body = await stateRes.json();
+              if (body && body.syncStatus) notifySyncStatus(body.syncStatus);
               if (body && body.exists && body.state) {
                 const normalized = normalizeState(body.state);
                 try {
@@ -264,6 +297,69 @@
 
     desktopMode = false;
     return loadState();
+  }
+
+  async function reloadFromDisk() {
+    if (!desktopMode) return null;
+    try {
+      const res = await fetch("/api/state", { cache: "no-store" });
+      if (!res.ok) return null;
+      const body = await res.json();
+      if (body && body.syncStatus) notifySyncStatus(body.syncStatus);
+      if (body && body.exists && body.state) {
+        const normalized = normalizeState(body.state);
+        try {
+          global.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+        } catch (_) {
+          /* ignore */
+        }
+        return normalized;
+      }
+    } catch (_) {
+      return null;
+    }
+    return null;
+  }
+
+  async function fetchSyncStatus() {
+    if (!desktopMode) return null;
+    try {
+      const res = await fetch("/api/sync/status", { cache: "no-store" });
+      if (!res.ok) return null;
+      const body = await res.json();
+      if (body && body.syncStatus) {
+        notifySyncStatus(body.syncStatus);
+        return body.syncStatus;
+      }
+    } catch (_) {
+      return null;
+    }
+    return null;
+  }
+
+  async function triggerSyncNow() {
+    if (!desktopMode) return null;
+    try {
+      const res = await fetch("/api/sync/now", { method: "POST" });
+      if (!res.ok) return null;
+      const body = await res.json();
+      if (body && body.syncStatus) {
+        notifySyncStatus(body.syncStatus);
+        return body.syncStatus;
+      }
+    } catch (_) {
+      return null;
+    }
+    return null;
+  }
+
+  function getLastSyncStatus() {
+    return lastSyncStatus;
+  }
+
+  function onSyncStatusChange(fn) {
+    if (typeof fn === "function") syncListeners.add(fn);
+    return () => syncListeners.delete(fn);
   }
 
   function isDesktopMode() {
@@ -352,10 +448,15 @@
     createDefaultState,
     loadState,
     loadStateAsync,
+    reloadFromDisk,
     saveState,
     isDesktopMode,
     getDesktopStoragePath,
     openDataFolder,
+    fetchSyncStatus,
+    triggerSyncNow,
+    getLastSyncStatus,
+    onSyncStatusChange,
     logActivity,
     buildExportPayload,
     parseImportPayload,

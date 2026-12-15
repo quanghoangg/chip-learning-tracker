@@ -16,9 +16,10 @@ dist/
 *.spec
 SiliconTrack.exe
 
-# App runtime browser profile cache (keep data/progress.json tracked by Git!)
+# App runtime browser profile cache & conflict backups (keep data/progress.json tracked by Git!)
 data/.app-profile/
 data/*.tmp
+data/progress.conflict-backup-*.json
 
 # Manual backup downloads
 silicontrack-backup-*.json

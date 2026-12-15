@@ -5,7 +5,11 @@
 ## Tính năng chính
 
 - **Chạy như phần mềm Windows độc lập (`SiliconTrack.exe`)**: Nhấp đúp mở cửa sổ App riêng không có thanh địa chỉ hay tab trình duyệt, có icon chip bán dẫn riêng (ghim được lên Taskbar / Desktop), tự động tắt sạch server cục bộ khi đóng cửa sổ app.
-- **Lưu tiến độ ra ổ cứng (`data/progress.json`)**: Tự động ghi atomic mỗi lần bạn tick môn, đổi trạng thái, viết ghi chú hoặc Check-in — không bao giờ mất dữ liệu khi xóa cache trình duyệt, đồng bộ thẳng với Git mỗi lần `git push`.
+- **Lưu tiến độ ra ổ cứng & Tự động đồng bộ GitHub (`data/progress.json`)**:
+  - **Tự động `git pull`** ngay khi bạn mở `SiliconTrack.exe` để luôn lấy tiến độ mới nhất từ GitHub.
+  - **Tự động `git commit` & `git push` chỉ riêng `data/progress.json`** sau mỗi thay đổi (gom nhóm 5 giây để không spam commit, và tự động flush đẩy nốt trước khi đóng cửa sổ app).
+  - **Smart JSON Merge**: Nếu học offline trên 2 máy tính khác nhau, app tự sao lưu và trộn tiến độ thông minh không mất dữ liệu hay hỏng JSON.
+  - Có sẵn công tắc **Bật/Tắt Auto Git Sync** và nút **Sync ngay (↻)** ngay trên góc dưới Sidebar.
 - **9 lĩnh vực cốt lõi & 50 môn học trọng tâm cho Kỹ sư Chip Camera AI**:
   1. **Vi xử lý & Kiến trúc Máy tính** (6 môn)
   2. **Thiết kế Vi mạch, Điện tử & Phần cứng** — Analog, Digital, Verilog/SV, RTL, FPGA, ASIC Front-End, Physical Design, PCB (8 môn)
