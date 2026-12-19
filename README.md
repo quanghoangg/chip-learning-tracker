@@ -10,7 +10,7 @@
   - **Tự động `git commit` & `git push` chỉ riêng `data/progress.json`** sau mỗi thay đổi (gom nhóm 5 giây để không spam commit, và tự động flush đẩy nốt trước khi đóng cửa sổ app).
   - **Smart JSON Merge**: Nếu học offline trên 2 máy tính khác nhau, app tự sao lưu và trộn tiến độ thông minh không mất dữ liệu hay hỏng JSON.
   - Có sẵn công tắc **Bật/Tắt Auto Git Sync** và nút **Sync ngay (↻)** ngay trên góc dưới Sidebar.
-- **9 lĩnh vực cốt lõi & 50 môn học trọng tâm cho Kỹ sư Chip Camera AI**:
+- **9 lĩnh vực cốt lõi & 52 môn học trọng tâm cho Kỹ sư Chip Camera AI**:
   1. **Vi xử lý & Kiến trúc Máy tính** (6 môn)
   2. **Thiết kế Vi mạch, Điện tử & Phần cứng** — Analog, Digital, Verilog/SV, RTL, FPGA, ASIC Front-End, Physical Design, PCB (8 môn)
   3. **Kiến trúc SoC, Bus nội bộ & Bộ nhớ** — AMBA AXI/NoC, DDR/LPDDR, Cache Coherency, CDC/RDC, Low-Power (5 môn)
@@ -18,9 +18,9 @@
   5. **Hệ thống Camera, ISP & MIPI CSI** — CMOS Sensor, MIPI CSI-2, ISP Tiền xử lý, 3A, HDR/Denoise, IQ Tuning (6 môn)
   6. **Video Codec & Multimedia Pipeline** — YUV/RGB, H.264/H.265/AV1, VPU/DMA-BUF, GStreamer/FFmpeg, RTSP/WebRTC (5 môn)
   7. **Trí tuệ nhân tạo & Edge AI cho Camera** — Toán/ML, Deep Learning CNN/ViT, CV/YOLO, AI-ISP, Quantization/Pruning, Edge Deploy, NPU Architecture (7 môn)
-  8. **Embedded Linux (Buildroot & Yocto)** — Buildroot & Yocto Project (2 môn)
+  8. **Hệ điều hành nhúng (Buildroot, Yocto & FreeRTOS)** — Buildroot, Yocto Project, FreeRTOS Cơ bản & FreeRTOS Nâng cao (4 môn)
   9. **Mạng máy tính & Giao thức Camera IP/IoT** — OSI/TCP-IP/Wireshark, Ethernet MAC/PHY, Socket/lwIP, HTTP/MQTT/ONVIF, RTP/QoS, TLS/Secure OTA (6 môn)
-- **101 Video & Khóa học đề xuất đã kiểm chứng**: Mỗi môn học đều có sẵn mục *"Video & Khóa học đề xuất"* trong ngăn Chi tiết (ưu tiên nguồn Tiếng Việt `[VI]` + bài giảng chuẩn quốc tế `[EN]` từ MIT, ETH Zürich, DigiKey, Bootlin, Phil's Lab...).
+- **107 Video & Khóa học đề xuất đã kiểm chứng**: Mỗi môn học đều có sẵn mục *"Video & Khóa học đề xuất"* trong ngăn Chi tiết (ưu tiên nguồn Tiếng Việt `[VI]` + bài giảng chuẩn quốc tế `[EN]` từ MIT, ETH Zürich, DigiKey, Bootlin, Phil's Lab...).
 - **3 trạng thái học tập (`Chưa học` / `Đang học` / `Đã xong`)**, Dashboard % tiến độ, **Heatmap 26 tuần kiểu GitHub** + thống kê Streak, Ghi chú cá nhân auto-save, Quản lý link tài liệu, Tìm kiếm (`Ctrl+K`), Dark/Light Mode và Export/Import JSON.
 
 ## Cách sử dụng trên Windows
@@ -60,7 +60,7 @@ git push
 ├── index.html              # Giao diện chính (nhúng sẵn bên trong SiliconTrack.exe)
 ├── css/styles.css          # Giao diện Tech Dark / Minimal Light Mode
 └── js/
-    ├── data.js             # 9 lĩnh vực, 50 môn học & 101 link video đề xuất
+    ├── data.js             # 9 lĩnh vực, 52 môn học & 107 link video đề xuất
     ├── storage.js          # Đồng bộ data/progress.json + fallback localStorage
     ├── heatmap.js          # Biểu đồ Heatmap 26 tuần & tính Streak
     └── app.js              # Logic tương tác, CRUD, Drawer & phím tắt

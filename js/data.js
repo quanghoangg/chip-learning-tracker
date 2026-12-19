@@ -1,6 +1,6 @@
 /* ==========================================================================
    SiliconTrack — Default Curriculum Dataset
-   9 Core Domains & 50 Core Topics for Embedded / AI Camera Chip Engineers
+   9 Core Domains & 52 Core Topics for Embedded / AI Camera Chip Engineers
    Includes verified high-view Vietnamese & international video/course links.
    ========================================================================== */
 
@@ -80,11 +80,11 @@
     },
     {
       id: "linux-build",
-      name: "Embedded Linux (Buildroot & Yocto)",
-      shortName: "Buildroot & Yocto",
+      name: "Hệ điều hành nhúng (Buildroot, Yocto & FreeRTOS)",
+      shortName: "Linux & FreeRTOS",
       icon: "terminal",
       color: "#fb7185",
-      description: "Xây dựng hệ thống Linux nhúng tùy biến, toolchain, packages và firmware image bằng Buildroot và Yocto Project."
+      description: "Xây dựng hệ thống Linux nhúng tùy biến (Buildroot/Yocto) và lập trình thời gian thực đa nhiệm với FreeRTOS trên lõi ARM/RISC-V."
     },
     {
       id: "network-iot",
@@ -1344,7 +1344,7 @@
     },
 
     // =========================================================================
-    // 8. EMBEDDED LINUX (BUILDROOT & YOCTO) (2 môn)
+    // 8. HỆ ĐIỀU HÀNH NHÚNG (BUILDROOT, YOCTO & FREERTOS) (4 môn)
     // =========================================================================
     {
       id: "linux-buildroot",
@@ -1404,6 +1404,78 @@
           url: "https://www.youtube.com/watch?v=2-PwskQrZac",
           lang: "EN",
           meta: "32:25 · 227K+ views"
+        }
+      ],
+      notes: "",
+      links: [],
+      updatedAt: null,
+      completedAt: null
+    },
+    {
+      id: "rtos-freertos-basics",
+      domainId: "linux-build",
+      title: "FreeRTOS Cơ bản (Task, Scheduler, Queue, Semaphore & Mutex)",
+      level: "core",
+      status: "todo",
+      summary: "Nắm vững lập trình đa nhiệm thời gian thực với FreeRTOS trên ARM Cortex-M / STM32: tạo và lập lịch Task theo độ ưu tiên, trao đổi dữ liệu qua Queue và đồng bộ tài nguyên bằng Semaphore/Mutex tránh Race Condition & Priority Inversion.",
+      keywords: ["Task States & Priority", "Preemptive Scheduler", "Message Queue & Stream Buffer", "Binary / Counting Semaphore", "Mutex & Priority Inheritance"],
+      recommendedVideos: [
+        {
+          title: "[RTOS STM32] Bài 01: Giới thiệu khóa học RTOS STM32 & chuẩn bị",
+          channel: "Học cùng ET",
+          url: "https://www.youtube.com/watch?v=ZGyWzVkQBkI",
+          lang: "VI",
+          meta: "15:09 · 15K+ views"
+        },
+        {
+          title: "[RTOS STM32] Bài 07: Message Queue trong FreeRTOS (STM32)",
+          channel: "Học cùng ET",
+          url: "https://www.youtube.com/watch?v=lKoXb-8GwLg",
+          lang: "VI",
+          meta: "34:16"
+        },
+        {
+          title: "Introduction to RTOS Part 1 — What is a Real-Time Operating System?",
+          channel: "DigiKey",
+          url: "https://www.youtube.com/watch?v=F321087yYy4",
+          lang: "EN",
+          meta: "11:34 · 1.27M+ views"
+        }
+      ],
+      notes: "",
+      links: [],
+      updatedAt: null,
+      completedAt: null
+    },
+    {
+      id: "rtos-freertos-advanced",
+      domainId: "linux-build",
+      title: "FreeRTOS Nâng cao (Heap/Memory, ISR, Context Switch, Tickless Low-Power & Porting ARM/RISC-V)",
+      level: "advanced",
+      status: "todo",
+      summary: "Hiểu sâu bên trong nhân FreeRTOS để tối ưu & port lên lõi điều khiển ARM/RISC-V trong SoC Camera AI: cơ chế Context Switch (SysTick/PendSV), chiến lược cấp phát Heap (heap_1–heap_5), xử lý ngắt *FromISR, Software Timer và chế độ tiết kiệm điện Tickless Idle.",
+      keywords: ["Context Switch (SysTick / PendSV)", "Heap Allocation (heap_1–heap_5) & Stack Overflow", "ISR-Safe APIs (*FromISR) & Deferred Interrupt", "Software Timers & Event Groups", "Tickless Idle Low-Power & ARM/RISC-V Porting"],
+      recommendedVideos: [
+        {
+          title: "[RTOS STM32] Bài 05: Memory Management (Heap & Stack) trong FreeRTOS",
+          channel: "Học cùng ET",
+          url: "https://www.youtube.com/watch?v=haJbCHIyyzg",
+          lang: "VI",
+          meta: "21:19"
+        },
+        {
+          title: "Đổi Task mà không mất dữ liệu? Context Switching trong FreeRTOS",
+          channel: "Khoa Cortex",
+          url: "https://www.youtube.com/watch?v=pA8g0aoWSg0",
+          lang: "VI",
+          meta: "7:15"
+        },
+        {
+          title: "Introduction to RTOS Part 4 — Memory Management (Heap & Stack)",
+          channel: "DigiKey",
+          url: "https://www.youtube.com/watch?v=Qske3yZRW5I",
+          lang: "EN",
+          meta: "10:40 · 220K+ views"
         }
       ],
       notes: "",
