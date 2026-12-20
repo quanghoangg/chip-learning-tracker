@@ -255,7 +255,7 @@
       "domainId": "cpu-arch",
       "title": "Giao tiếp ngoại vi chuẩn (UART, SPI, I2C, PWM, GPIO, CAN)",
       "level": "foundation",
-      "status": "todo",
+      "status": "done",
       "summary": "Thành thạo các bus tốc độ thấp dùng để cấu hình cảm biến camera (I2C/CCI), điều khiển ống kính/IR-cut (PWM/GPIO), nạp flash (QSPI) và debug log (UART).",
       "keywords": [
         "UART Frame & Baudrate",
@@ -282,8 +282,8 @@
       ],
       "notes": "",
       "links": [],
-      "updatedAt": null,
-      "completedAt": null
+      "updatedAt": "2026-12-20",
+      "completedAt": "2026-12-20"
     },
     {
       "id": "hw-analog",
@@ -1921,7 +1921,7 @@
     "2026-12-14": 8,
     "2026-12-15": 4,
     "2026-12-19": 2,
-    "2026-12-20": 9
+    "2026-12-20": 11
   },
   "settings": {
     "theme": "dark",
