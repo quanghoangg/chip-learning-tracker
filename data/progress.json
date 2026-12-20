@@ -150,7 +150,7 @@
       "domainId": "cpu-arch",
       "title": "Kiến trúc RISC-V (ISA, Privileged Mode, Extensions)",
       "level": "core",
-      "status": "todo",
+      "status": "in_progress",
       "summary": "Kiến trúc mở ngày càng phổ biến trong thiết kế SoC tùy biến và các lõi điều khiển phụ (co-processor) bên trong chip Camera AI.",
       "keywords": [
         "RV32I / RV64GC",
@@ -1920,7 +1920,8 @@
   "activityLog": {
     "2026-12-14": 8,
     "2026-12-15": 4,
-    "2026-12-19": 2
+    "2026-12-19": 2,
+    "2026-12-20": 1
   },
   "settings": {
     "theme": "dark",
