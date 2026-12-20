@@ -185,7 +185,7 @@
       "domainId": "cpu-arch",
       "title": "Assembly, Ngắt (Interrupt), Timer & DMA cơ bản",
       "level": "foundation",
-      "status": "todo",
+      "status": "in_progress",
       "summary": "Hiểu mã máy mức thấp, quá trình lưu ngữ cảnh khi xảy ra ngắt, đồng bộ thời gian bằng Timer và truyền dữ liệu không qua CPU bằng DMA.",
       "keywords": [
         "Calling Convention (ABI)",
@@ -212,7 +212,7 @@
       ],
       "notes": "",
       "links": [],
-      "updatedAt": null,
+      "updatedAt": "2026-12-20",
       "completedAt": null
     },
     {
@@ -1921,7 +1921,7 @@
     "2026-12-14": 8,
     "2026-12-15": 4,
     "2026-12-19": 2,
-    "2026-12-20": 3
+    "2026-12-20": 4
   },
   "settings": {
     "theme": "dark",
