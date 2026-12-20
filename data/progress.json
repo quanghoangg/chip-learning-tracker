@@ -290,7 +290,7 @@
       "domainId": "ic-hw",
       "title": "Điện tử Tương tự (Analog: Op-Amp, LDO, ADC/DAC, PLL)",
       "level": "foundation",
-      "status": "todo",
+      "status": "in_progress",
       "summary": "Nắm vững linh kiện bán dẫn (MOSFET, BJT), mạch khuếch đại, nguồn sạch LDO/Buck cho sensor camera, bộ chuyển đổi ADC/DAC và mạch tạo xung PLL.",
       "keywords": [
         "MOSFET / CMOS Analog",
@@ -317,7 +317,7 @@
       ],
       "notes": "",
       "links": [],
-      "updatedAt": null,
+      "updatedAt": "2026-12-20",
       "completedAt": null
     },
     {
@@ -1921,7 +1921,7 @@
     "2026-12-14": 8,
     "2026-12-15": 4,
     "2026-12-19": 2,
-    "2026-12-20": 14
+    "2026-12-20": 15
   },
   "settings": {
     "theme": "dark",
