@@ -220,7 +220,7 @@
       "domainId": "cpu-arch",
       "title": "Bộ nhớ ảo, MMU & Hệ thống Cache (L1/L2)",
       "level": "core",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Cơ chế ánh xạ địa chỉ ảo sang vật lý, TLB, chiến lược Cache (Write-back/Write-through) và vấn đề đồng bộ Cache khi dùng DMA cho khung hình camera.",
       "keywords": [
         "Page Table & TLB",
@@ -248,7 +248,7 @@
       "notes": "",
       "links": [],
       "updatedAt": "2026-12-20",
-      "completedAt": null
+      "completedAt": "2026-12-20"
     },
     {
       "id": "cpu-peripherals",
@@ -1921,7 +1921,7 @@
     "2026-12-14": 8,
     "2026-12-15": 4,
     "2026-12-19": 2,
-    "2026-12-20": 7
+    "2026-12-20": 9
   },
   "settings": {
     "theme": "dark",
