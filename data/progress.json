@@ -1550,7 +1550,7 @@
       "domainId": "linux-build",
       "title": "Buildroot cho hệ thống nhúng (Toolchain, Packages, Defconfig, External Tree)",
       "level": "core",
-      "status": "in_progress",
+      "status": "done",
       "summary": "Xây dựng hệ thống Embedded Linux gọn nhẹ, tốc độ build nhanh cho board Camera AI: quản lý defconfig, viết package tùy biến và sinh firmware image.",
       "keywords": [
         "menuconfig & defconfig",
@@ -1578,7 +1578,7 @@
       "notes": "",
       "links": [],
       "updatedAt": "2026-12-20",
-      "completedAt": null
+      "completedAt": "2026-12-20"
     },
     {
       "id": "linux-yocto",
@@ -1921,7 +1921,7 @@
     "2026-12-14": 8,
     "2026-12-15": 4,
     "2026-12-19": 2,
-    "2026-12-20": 12
+    "2026-12-20": 14
   },
   "settings": {
     "theme": "dark",
