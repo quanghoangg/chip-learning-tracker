@@ -325,7 +325,7 @@
       "domainId": "ic-hw",
       "title": "Điện tử Số & Mạch logic tổ hợp/tuần tự (FSM, Timing)",
       "level": "foundation",
-      "status": "todo",
+      "status": "in_progress",
       "summary": "Nền tảng thiết kế mạch số: đại số Boolean, Flip-Flop, máy trạng thái hữu hạn (FSM), Setup/Hold time và phân tích đường găng (Critical Path).",
       "keywords": [
         "Combinational & Sequential",
@@ -352,7 +352,7 @@
       ],
       "notes": "",
       "links": [],
-      "updatedAt": null,
+      "updatedAt": "2026-12-21",
       "completedAt": null
     },
     {
@@ -1921,7 +1921,8 @@
     "2026-12-14": 8,
     "2026-12-15": 4,
     "2026-12-19": 2,
-    "2026-12-20": 15
+    "2026-12-20": 15,
+    "2026-12-21": 1
   },
   "settings": {
     "theme": "dark",
