@@ -360,7 +360,7 @@
       "domainId": "ic-hw",
       "title": "Ngôn ngữ Verilog / SystemVerilog cho phần cứng",
       "level": "foundation",
-      "status": "todo",
+      "status": "in_progress",
       "summary": "Làm chủ cú pháp mô tả phần cứng tổng hợp được (synthesizable), phân biệt blocking/non-blocking, cấu trúc module, interface và gói dữ liệu SystemVerilog.",
       "keywords": [
         "Blocking (=) vs Non-blocking (<=)",
@@ -387,7 +387,7 @@
       ],
       "notes": "",
       "links": [],
-      "updatedAt": null,
+      "updatedAt": "2026-12-22",
       "completedAt": null
     },
     {
@@ -1922,7 +1922,8 @@
     "2026-12-15": 4,
     "2026-12-19": 2,
     "2026-12-20": 15,
-    "2026-12-21": 1
+    "2026-12-21": 1,
+    "2026-12-22": 1
   },
   "settings": {
     "theme": "dark",
